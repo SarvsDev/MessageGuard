@@ -1,0 +1,484 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#080a0e">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Message Guard</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#dde9e8;color:#112f36;font:16px/1.48 system-ui,sans-serif}main,nav{max-width:540px;margin:auto;background:#f4f8f7}main{min-height:100dvh;padding-bottom:110px}header{background:linear-gradient(120deg,#102b35,#10474b);color:white;padding:20px 21px 52px}header div,.row,button,nav,label.line{display:flex;align-items:center;gap:9px}.spread{justify-content:space-between}svg{width:23px;height:23px;flex:none;vertical-align:middle}.brand{font-weight:750;font-size:19px;letter-spacing:-.6px}.brand svg{color:#81f1cd;width:29px;height:29px}.local{font-size:13px;color:#bcf9e5;gap:5px}.local svg{width:16px}.hero{margin-top:26px;position:relative;justify-content:space-between}h1,h2,h3,p{margin:0}h1{font-size:clamp(26px,7.7vw,35px);line-height:1.13;letter-spacing:-1.15px}h1 em{font-style:normal;color:#8cf1d0}#art{width:29%;height:auto;max-width:128px}section{margin:-32px 16px 0}section[hidden],[hidden]{display:none!important}article,details,.list{border-radius:21px;border:1px solid #dce8e5;background:white;box-shadow:0 5px 16px #11383208;overflow:hidden}article{padding:18px}h2,.heading{font-size:18px;font-weight:720;letter-spacing:-.45px}h3{font-size:16px}p,small{color:#51676c;font-size:14px}button,select,input,textarea{font:inherit;color:inherit}button,summary{cursor:pointer}button{background:none;border:0;font-weight:650;min-height:44px;justify-content:center;padding:0;color:#08695e;font-size:15px}button:active{opacity:.7}textarea,input:not([type=checkbox]),select{border:1px solid #ccdcd9;border-radius:14px;background:#f8fbfa;padding:13px;width:100%;margin:7px 0 0}textarea{resize:vertical;display:block;min-height:124px}::placeholder{color:#65797c}.action{background:#006e60;border-radius:14px;min-height:52px;width:100%;color:white;margin-top:13px;font-size:16px}.action svg{width:20px}.caption{margin-top:9px;text-align:center;font-size:13px}.block{margin:22px 2px 9px}.item{padding:15px;gap:12px;width:100%;text-align:left;color:inherit;justify-content:start}.item+.item{border-top:1px solid #e4edeb}.tile{border-radius:13px;width:43px;height:43px;display:grid;place-items:center;background:#e1f5ee;color:#087160;flex:none}.copy{flex:1;min-width:0}.copy small{display:block;text-overflow:ellipsis;white-space:nowrap;overflow:hidden;font-weight:400;margin-top:3px}.item>svg{color:#6b8785;width:18px}nav{position:fixed;bottom:0;left:0;right:0;background:white;border-top:1px solid #dae5e2;padding:8px 3px calc(9px + env(safe-area-inset-bottom));z-index:2;gap:0}nav button{flex:1;flex-direction:column;gap:3px;font-size:13px;color:#52676e}nav span{padding:3px 17px;border-radius:30px}nav [aria-current=true] span,.filters [aria-pressed=true]{background:#caf2e6;color:#075f52}.filters{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0}.filters button{border-radius:20px;background:#eef4f2;font-size:14px;padding:0 13px}.result{margin-top:15px;scroll-margin:12px;--tone:#087360;--light:#e4f8ef}.r1{--tone:#8f5007;--light:#fff1d4}.r2{--tone:#a93033;--light:#ffebea}.ring{display:grid;place-items:center;width:82px;height:82px;border-radius:50%;background:conic-gradient(var(--tone) var(--pct),var(--light) 0);flex:none}.ring strong{border-radius:50%;background:white;width:68px;height:68px;display:grid;place-content:center;text-align:center;font-size:25px;line-height:1.1}.ring small{font-size:12px}.result h2{font-size:21px;color:var(--tone)}.advice,.quote{padding:13px;border-radius:13px;background:var(--light);color:var(--tone);margin-top:15px;font-weight:650}.quote{white-space:pre-wrap;overflow-wrap:anywhere;background:#f2f6f5;color:#16363b;font-weight:400}mark{background:#ffdf98;color:#492e04;border-radius:3px}.reason{padding:12px 0;border-bottom:1px solid #e6eeec;align-items:start}.reason b{color:var(--tone);min-width:38px}.reason p{font-size:15px;color:#334d52}.form label{display:block;margin:14px 0;font-weight:600;font-size:15px}.form input,.form select{font-size:16px;font-weight:400}.form input[type=checkbox]{accent-color:#006e60;width:22px;height:22px;flex:none}details{margin-top:10px;padding:15px}summary{font-weight:650}details p{margin-top:9px}#notice{position:fixed;bottom:95px;background:#102e36;color:white;border-radius:14px;padding:12px;left:50%;transform:translateX(-50%);width:min(90%,430px);text-align:center;z-index:3}.empty{padding:18px}button:focus-visible,summary:focus-visible,input:focus,textarea:focus,select:focus{outline:3px solid #469ad5;outline-offset:1px}
+#art{display:none}.hero{margin-top:16px}.panel{padding:9px 15px}.panel input{margin:1px 0}.panel small{font-size:13px}.filters{flex-wrap:nowrap;overflow:auto;scrollbar-width:none}.filters button{white-space:nowrap;background:white}.group{font-size:13px;color:#4c6666;margin:17px 5px 6px;text-transform:uppercase;letter-spacing:1px}.sms{background:white;border-radius:17px;margin-bottom:6px;align-items:start;padding:14px 12px;border:1px solid #e2ebea}.sms b,#sender{overflow-wrap:anywhere}.sms time{font-weight:400;font-size:12px;white-space:nowrap;color:#587071}.avatar{width:40px;height:40px;display:grid;place-items:center;border-radius:50%;background:#e1edff;color:#2c5584}.sms:nth-child(3n) .avatar{background:#f4e8ff;color:#714790}.sms:nth-child(2n) .avatar{background:#d5f1e9;color:#08695e}.metaLine{display:flex;align-items:center;gap:8px;margin-top:7px;font-size:12px;color:#48645f;flex-wrap:wrap}.badge{color:var(--tone);background:var(--light);padding:3px 8px;border-radius:8px}.r0{--tone:#086358;--light:#e2f5ef}.linkrow{background:#f3f7f7;padding:12px;margin-top:9px;border-radius:12px;overflow-wrap:anywhere;font-size:14px}.linkrow strong{color:var(--tone)}.linkrow div{margin:4px 0;unicode-bidi:plaintext}.linkrow p{color:#3a5357}#items{min-height:150px}
+#new{position:fixed;bottom:90px;right:max(18px,calc(50% - 249px));padding:0 18px;background:#006e60;color:white;box-shadow:0 5px 18px #1234;border-radius:18px;height:54px;z-index:1}#items{padding-bottom:58px}#chat{position:fixed;inset:0;max-width:540px;margin:auto;z-index:5;background:#f2f7f7;display:flex;flex-direction:column}#chat article{flex:none;border-radius:0;padding:10px 16px}#who{overflow-wrap:anywhere}#stream{position:relative;flex:1;overflow-y:auto;padding:14px}.bubble{display:block;text-align:left;background:white;max-width:88%;padding:12px 15px;border-radius:19px 19px 19px 4px;margin-bottom:10px;font-weight:400;overflow-wrap:anywhere;color:#112f36}.bubble.mine{margin-left:auto;background:#cbf1e7;border-radius:19px 19px 4px 19px}.words{display:block;white-space:pre-wrap;font-size:16px}.bubble small,.bubble .badge{display:block;font-size:12px;margin-top:6px;width:fit-content}.bubble .badge{font-weight:700}#body{min-height:48px;height:56px;margin:0}#send{background:#006e60;color:white;border-radius:16px;padding:0 14px}#send:disabled{opacity:.4}#draftRisk{display:block;margin-top:5px;color:#865113}#notice{z-index:9}#enable{width:100%;background:#006e60;color:white;border-radius:14px}
+html{color-scheme:dark}body,main,#chat{background:#080a0e;color:#f6f8ff}main{padding-bottom:138px}header{background:#080a0e}main.home header{display:none}#inbox{margin:0 14px;padding-top:14px}article,details,.linkrow,.list,#chat article{background:#181c23;border-color:#292e38;color:#f4f7ff}button,nav button[aria-current=true]{color:#77b1ff}p,small,.caption,.linkrow p,.reason p,.copy small,.sms time,.metaLine,.bubble small{color:#b4becd}input:not([type=checkbox]),textarea,select,.quote{color:#f6f8ff;background:#10141b;border-color:#373e49}nav{background:#0c0f14;border-color:#232933}nav button{color:#a1adbf}nav [aria-current=true] span,.filters button[aria-pressed=true]{background:#123567;color:#a7ceff}.action,#send,#new,#enable{background:#206fe9;color:white}.bubble{background:#232932;color:white}.bubble.mine{background:#153963}.result h2,.reason b,.linkrow strong,#draftRisk{color:#92e4c1}.result.r1 h2,.r1 .reason b,.linkrow.r1 strong,#draftRisk{color:#ffcb79}.result.r2 h2,.r2 .reason b,.linkrow.r2 strong{color:#ff9999}.ring strong{color:#142936}.reason{border-color:#343943}.advice,.badge{color:var(--tone)}.item{color:#f5f8ff}.item+.item{border-color:#232933}.filters button{background:#1a1e26;color:#ccdaef}.bar{background:#20242c;border-radius:18px;padding:3px 9px 3px 12px;gap:6px}.bar #search{border:0;background:none;padding:11px 3px;margin:0;font-size:15px;min-width:0}.bar #search::placeholder{color:#aab5c7}.bar .logo{background:#2075ed;display:grid;place-items:center;border-radius:50%;height:33px;width:33px;flex:none}.bar button{color:white;width:36px;font-size:24px}.callout{background:#102448;padding:13px 14px;border-radius:17px;margin-top:14px}.callout p{color:#d6e6ff;margin-top:5px}.callout b{font-size:16px}.callout .row{flex-wrap:wrap;gap:0 15px}.callout #enable{width:auto;padding:0 12px;font-size:14px;margin:10px 0}.callout button{font-size:14px}.home h2{font-size:17px}.home .block{margin:13px 1px 5px;min-height:36px}.home .block button{font-size:14px}.home .filters{margin:0 -14px;padding:3px 14px 6px;gap:8px}.home #filters button{flex:none;flex-direction:column;position:relative;gap:6px;width:86px;min-height:74px;padding:10px 5px 7px;border:1px solid #333946;border-radius:16px;background:transparent;font-size:12px;color:#e2e7f0}.home #filters button[aria-pressed=true]{border-color:#478dff;background:#10284b}.home #filters button svg{color:#96bfff}.home #filters button sup{position:absolute;top:4px;right:8px;background:#245295;color:white;padding:2px 5px;font-size:11px;border-radius:10px}#pins{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}#pins button{border-radius:15px;background:#1d2129;padding:12px 4px;color:white;flex-direction:column;min-width:0;gap:6px}#pins b{font-size:13px;max-width:95%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.home .avatar{border-radius:100%;height:44px;width:44px;font-size:18px}.home .sms{background:none;border:0;border-radius:0;margin:0;padding:12px 0;gap:12px}.sms .copy b{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.sms .copy small{font-size:14px}.sms .metaLine{margin-top:5px}.sms time{font-size:12px}.home .group{color:#a4b7d3}#new{bottom:88px}#prefs{margin-top:10px}#prefs button{justify-content:flex-start}#prefs .row{flex-wrap:wrap}#notice{background:#243852}#noAccess{padding:20px 8px;line-height:1.6}#noAccess p{font-size:15px;margin-top:6px}.home #filters button:last-child{width:112px}#items .empty{color:#b9c6d8}#nav button{font-size:12px}
+</style>
+<main>
+<header><div class="spread"><div class="brand"><i data-icon="guard"></i>Message Guard</div><div class="local"><i data-icon="lock"></i>On device</div></div>
+<div class="hero"><h1 id="title"></h1>
+<svg id="art" viewBox="0 0 128 108" aria-hidden="true">
+<circle cx="68" cy="54" r="51" stroke="#48827d" stroke-dasharray="3 6" fill="none"/>
+<g transform="rotate(-9 56 49)"><path fill="#8aeacc" d="M21 18h65q14 0 14 14v31q0 14-14 14H50L28 92V77q-20 1-20-15V32q0-14 13-14"/><path d="M26 37h48M26 51h31" stroke="#14625d" stroke-width="6" stroke-linecap="round"/></g>
+<path d="M88 36l29 11v18q0 25-29 37Q59 90 59 65V47Z" fill="#ffdf91" stroke="#104348" stroke-width="4"/><path d="M76 67l9 9 16-20" fill="none" stroke="#154044" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><path d="M112 8v17m-8-8h16M9 79v12m-6-6h12" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg></div></header>
+<section id="inbox">
+<div class="row bar"><span class="logo"><i data-icon="guard"></i></span><input type="search" placeholder="Search names, numbers & messages" id="search" aria-label="Search inbox" autocomplete="off"><button id="menu" aria-label="Message Guard settings" aria-expanded="false">⋮</button></div>
+<p id="urlhint" hidden>Search only finds existing SMS. To check this link, share it from your browser to Message Guard.</p>
+<article id="prefs" hidden><h2>Message Guard</h2><small id="total"></small><div id="feedRow" hidden class="row spread"><small id="feedStatus">Loading phishing list…</small><button id="updateList">Refresh</button></div><button hidden id="syncOpt">Enable list updates</button><button hidden id="contacts">Show saved names</button><button hidden id="info">App permissions</button><button data-go="help">Safety guide &amp; examples</button></article>
+<div class="callout" id="previewPanel" hidden>
+<b id="previewTitle">SMS &amp; WhatsApp protection</b>
+<p id="previewCopy"></p><p id="previewStamp"></p>
+<div class="row"><button id="startPreview" class="action">Enable notification checks</button>
+<button id="previewAlert">Allow risk alerts</button><button id="previewSettings">Notification access</button></div></div>
+<div class="callout" id="setup"><b id="statusTitle">Sample inbox</b><p id="lastScan" hidden></p><p id="mode">These examples use fictional senders.</p><div class="row"><button hidden id="enable">Enable automatic checks</button><button hidden id="alerts">Allow risk alerts</button><button hidden id="history">Show SMS history</button><button hidden id="settings">App permissions</button><button id="demo">Simulate SMS ＋</button><button hidden id="tryDemo">View sample inbox</button></div></div>
+<div id="noAccess" hidden><h2>Check a message with Share</h2><p>In another app, select text or a link and choose Share → Message Guard. You can review the result without SMS access.</p><button data-go="help">Open 10 examples →</button></div>
+<div id="sections"><div class="row spread block"><h2>Categories</h2><div class="row"><button aria-label="Previous categories" id="prev">‹</button><button aria-label="More categories" id="next">›</button></div></div>
+<div class="filters" id="filters"></div><div id="pinarea"><div class="row spread block"><h2 id="pinTitle">Important</h2><button id="editPins">Customise</button></div><div id="pins"></div></div>
+<div class="row spread block"><h2 id="recent">Recents</h2><button id="sort">Newest first ↓</button></div><div id="items"></div></div><button id="new" hidden>＋ New SMS</button></section>
+<section id="chat" hidden><article><div class="row"><button data-go="inbox">← Inbox</button><h2 id="who"></h2></div><input id="phone" type="tel" placeholder="Phone number" aria-label="Recipient number" autocomplete="off"></article>
+<div id="stream"></div><article><div class="row"><textarea id="body" maxlength="1600" aria-label="SMS text" placeholder="Text message"></textarea><button id="send">Send</button></div><small id="draftRisk"></small></article></section>
+<section id="check" hidden><article><button id="backChat">← Conversation</button><button data-go="inbox">← All messages</button><h2 id="sender"></h2><small id="stamp"></small></article><div id="result"></div></section>
+<section id="pay" hidden><article>
+<form class="form" id="payment"><h2>Review a payment</h2><p>Check before you send. No money moves here.</p>
+<label>Amount<div class="row"><select id="currency" style="width:100px" aria-label="Currency"><option>INR</option><option>USD</option><option>EUR</option><option>GBP</option><option>CAD</option><option>AUD</option></select><input type="number" id="amount" min=".01" max="9999999999" inputmode="decimal" step=".01" placeholder="0.00" required aria-label="Amount"></div></label>
+<label>Payment method<select id="method"><option value="upi">UPI</option><option value="bank">Bank transfer</option><option value="card">Card</option><option value="gift">Gift card or crypto</option><option value="cash">Cash or wire service</option></select></label>
+<input type="hidden" id="request"><button type="button" hidden id="detach">Remove linked message</button>
+<label class="line"><input type="checkbox" id="known">I confirmed the recipient separately</label>
+<label class="line"><input type="checkbox" id="rush">Someone is rushing me</label>
+<label class="line"><input type="checkbox" id="refund">They want me to pay to receive money</label>
+<button class="action">Check payment risk</button></form></article><div id="payresult" aria-live="polite"></div></section>
+<section id="help" hidden><details><summary>10 sample messages</summary><p>Five suspicious examples and five genuine examples. Tap to inspect a score.</p><div id="examples"></div></details><details><summary>Review messages</summary><p>Incoming texts with scores of 30–59 go to Review and 60–100 go to Spam. Dismiss or mark a false positive to return a message to Inbox. Reports stay on this phone. All keeps every conversation.</p></details><article><h2>How the score works</h2><p>Each warning sign adds points once, up to 100. The score measures patterns in English text. It cannot confirm who sent a message or whether a website is real.</p><div class="quote">0–29  ·  Lower risk
+30–59  ·  Be careful
+60–100  ·  Likely scam</div><p style="margin-top:12px">A low score can miss a scam. Check unexpected requests with someone you trust.</p></article>
+<details open><summary>Someone asked for an OTP</summary><p>Keep your code private. If a message says your account is blocked, open your bank’s app yourself or call the number on your card.</p></details>
+<details><summary>Before paying by UPI</summary><p>Check the name and amount in your payment app. A request to enter a UPI PIN to receive money is a warning sign. Stop and contact your bank independently.</p></details>
+<details open><summary>Phishing database</summary><p>Every sender gets the same check. If you enable downloads, Message Guard gets active domains and URLs from Phishing.Database over HTTPS and checks links on this phone. With your permission it requests updates every six hours when Android allows. Refresh manually from the inbox. A match scores 100. A missing entry does not prove a link is safe.</p></details>
+<details><summary>Privacy and limits</summary><p>Message text, contacts and links are not uploaded. The provider sees the network request for the lists. Short links are not followed. Only detected addresses can be checked. The browser demo uses pattern checks alone.</p></details></section>
+</main><nav id="nav"></nav><div hidden id="notice" role="status"></div>
+<script>
+
+const $=id=>document.getElementById(id), paths={mail:'M3 8l9-6 9 6v12H3ZM3 8l9 6 9-6',bill:'M5 3h14v18l-4-2-3 2-3-2-4 2ZM9 8h6M9 13h6',link:'M10 14l4-4M8 10l-3 3a4 4 0 0 0 6 6l3-3M16 14l3-3a4 4 0 0 0-6-6l-3 3',
+guard:'M12 2 21 6V12Q21 18 12 22Q3 18 3 12V6ZM8 12l3 3 5-6',
+lock:'M5 10h14v11H5ZM8 10V7a4 4 0 0 1 8 0v3',
+scan:'M9 4H4v5m11-5h5v5M4 15v5h5m6 0h5v-5M8 12l3 3 5-6',
+arrow:'M9 6l6 6-6 6',inbox:'M3 5h18v14H3ZM3 6l9 7 9-7',
+pay:'M2 5h20v14H2ZM2 10h20M6 15h4',help:'M12 22a10 10 0 1 1 0-20 10 10 0 0 1 0 20M9 9a3 3 0 1 1 4 3q-1 0-1 2M12 17h.01',
+gift:'M3 8h18v4H3ZM5 12v9h14v-9M12 8v13M12 8Q0 7 6 3Q10 1 12 8Q14 1 18 3Q24 7 12 8'}
+function icon(k){return '<svg aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" stroke-linecap="round" fill="none"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('[data-icon]').forEach(i=>i.outerHTML=icon(i.dataset.icon))
+const pages={inbox:['inbox','Inbox','Messages'],pay:['pay','Payment','Payment review'],help:['help','Safety','Safety guide']}
+for(const [id,[k,label]] of Object.entries(pages))$('nav').insertAdjacentHTML('beforeend','<button data-go="'+id+'"><span>'+icon(k)+'</span>'+label+'</button>')
+function go(id){document.querySelector('main').classList.toggle('home',id==='inbox');for(const key of [...Object.keys(pages),'check','chat'])$(key).hidden=key!==id
+$('title').innerHTML=id==='check'?'Message details':id==='chat'?'Messages':pages[id][2]
+document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-current',String(b.dataset.go===id)))
+window.scrollTo(0,0)}
+document.querySelectorAll('[data-go]').forEach(b=>b.onclick=()=>go(b.dataset.go))
+const rules=[
+[30,/\b(won|winner|lottery|prize|reward|free gift)\b/gi,'It promises an unexpected prize or gift.','Skip the offer. Do not pay to claim a prize.'],
+[20,/within\s+\d+\s*(minutes?|hours?)|\b(immediately|urgently?|urgent|last chance|expires today|tonight|right now)\b/gi,'The sender gives you little time to think.','Pause and check with someone you trust.'],
+[20,/\b(blocked|suspended|disconnected|deactivated|legal action)\b/gi,'It threatens a penalty or loss of service.','Call the company using a number you already have.'],
+[60,/\b(share|send|enter|tell|verify|provide)\b[^.!?]{0,30}\b(OTP|PIN|password|CVV|one.time code)\b/gi,'It asks for a private code or password.','Keep your code private. Do not reply.'],
+[30,/\b(pay|send|transfer)\b[^.!?]{0,30}\b(fee|charge|deposit)\b/gi,'It asks for money up front.','Check the charge directly with the company before paying.'],
+[15,/\b(KYC|verify your account|update your (account|PAN))\b/gi,'It mentions checking or updating your account.','Open the official app yourself.'],
+[10,/\b(click|tap|claim)\b/gi,'It asks you to click or claim something.','Leave the link closed.'],
+[35,/\b(bit\.ly|tinyurl\.com|t\.co|cutt\.ly)\/\S+/gi,'A short link hides the destination.','Leave the link closed.'],
+[40,/https?:\/\/\d{1,3}(\.\d{1,3}){3}\S*/gi,'The link uses a numeric address.','Leave the link closed.'],
+[25,/(?:https?:\/\/|www\.)[^\s<>]+/gi,'The site is outside the three familiar example domains.','Find the official site independently.'],
+[10,/http:\/\//gi,'The link uses unencrypted HTTP.','Do not enter private details there.'],
+[35,/\b(new number|lost my phone|don['’]t call)\b/gi,'The sender may be impersonating someone you know.','Call their original number.'],
+[25,/\b(send me|transfer money|send money)\b/gi,'Someone is requesting a transfer.','Check the request independently.']]
+const names=['Lower risk','Be careful','Likely scam']
+const linkPattern=/(?:https?:\/\/|upi:\/\/|www\.)[^\s<>"“”]+|(?:[a-z0-9][a-z0-9-]*\.)+(?:[a-z]{2,63}|xn--[a-z0-9-]+)\b(?::\d+)?(?:[/?#][^\s<>"“”]*)?|\b(?:\d{1,3}\.){3}\d{1,3}(?::\d+)?(?:\/[^\s<>]*)?/gi
+function inspect(raw){
+ const flags=[]
+ const flag=(id,points,why)=>flags.push({i:id,points,why,act:'Confirm the destination separately before opening anything.'})
+ let host=''
+ try{
+ const u=new URL(/^(https?|upi):\/\//i.test(raw)?raw:'https://'+raw)
+ host=u.hostname.toLowerCase().replace(/\.$/,'')
+ if(!host)throw Error()
+ if(native && u.protocol!=='upi:'){
+ const hit=Guard.reputation(u.href)
+ if(hit)flags.push({i:25,points:100,why:hit===2?'This URL is listed in Phishing.Database.':'This domain is listed in Phishing.Database.',act:'Do not open this link or send money. Contact the sender separately.'})
+ }
+ if((/(paypa[1i]|g[o0]{2}g[1l]e|examp[1l]eb[a4]nk|micr[o0]s[o0]ft)/.test(host)&&/\d/.test(host))||host.includes('paypai.'))flag(26,35,'The site name resembles a familiar name with changed letters or digits.')
+ if(u.username||u.password)flag(20,60,'The address disguises the destination using @.')
+ if(u.protocol==='upi:')flag(21,35,'This link can start a payment request.')
+ else if(/^\d+(\.\d+){3}$|^\[/.test(host))flag(8,40,'The link uses a numeric address.')
+ else if(/(^|\.)(bit\.ly|tinyurl\.com|t\.co|cutt\.ly|goo\.gl|is\.gd|shorturl\.at|rb\.gy)$/i.test(host))flag(7,35,'A short link hides the destination.')
+ else if(!flags.some(x=>x.i===25)&&!/(^|\.)(examplebank|examplepost|exampleschool)\.example$/.test(host))flag(9,30,'The destination is unverified on this device.')
+ if(/(^|\.)xn--/.test(host))flag(22,30,'This encoded domain may resemble a different name.')
+ if(/(?:^|[.-])(kyc|verify|login|reward|claim|refund|secure|prize|unlock)(?:[.-]|$)/i.test(host))flag(23,30,'The address uses words often seen in fake sign-in or reward links.')
+ }catch{flag(24,40,'The address could not be read reliably.')}
+ if(/^http:\/\//i.test(raw))flag(10,10,'The link uses unencrypted HTTP.')
+ return {raw,host,flags,n:Math.min(100,flags.reduce((sum,x)=>sum+x.points,0))}
+}
+function assess(t){
+ const signals=[],spans=[],links=[]
+ const add=x=>{if(!signals.some(y=>y.i===x.i))signals.push(x)}
+ for(const m of t.matchAll(linkPattern)){
+ if(m.index&&t[m.index-1]==='@'&&!m[0].includes('://'))continue
+ const raw=m[0].replace(/[.,;:!?)\]}'’]+$/,'')
+ const link=inspect(raw);links.push(link);link.flags.forEach(add)
+ if(link.n)spans.push([m.index,m.index+raw.length])
+ }
+ rules.forEach(([points,re,why,act],i)=>{
+ if(i>=7&&i<=10)return
+ for(const m of t.matchAll(re)){
+ if(i===3&&/\b(never|not|don['’]t|do not)\s+(?:ever\s+)?$/i.test(t.slice(Math.max(0,m.index-22),m.index)))continue
+ spans.push([m.index,m.index+m[0].length]);add({points,why,act,i})
+ }
+ })
+ return {signals,spans,t,links}
+}
+function linkReport(card,a){
+ if(!a.links.length)return
+ const head=document.createElement('h3');head.className='block';head.textContent='Links checked · '+a.links.length;card.append(head)
+ for(const l of a.links){
+ const box=document.createElement('div');box.className='linkrow r'+band(l.n)
+ const h=document.createElement('strong');h.textContent=(l.host||'Unreadable address')+' · '+l.n+'/100'
+ const raw=document.createElement('div');raw.textContent=l.raw;raw.dir='ltr'
+ const p=document.createElement('p');p.textContent=l.flags.map(x=>x.why).join(' ')||'No URL pattern matched. The destination has not been verified.'
+ box.append(h,raw,p)
+ if(native&&l.host&&!/^upi:/i.test(l.raw)){
+ const db=document.createElement('strong')
+ db.textContent=l.flags.some(x=>x.i===25)?'Phishing list match':'No list match · Still verify'
+ box.append(db)
+ }
+ card.append(box)
+ }
+}
+function score(a){return Math.min(100,a.signals.reduce((n,x)=>n+x.points,0))}
+function band(n){return n>=60?2:n>=30?1:0}
+function feedback(card){
+ const x=selected
+ if(!x||x.id==null||x.type>1)return
+ const group=document.createElement('div')
+ group.className='filters';group.style.flexWrap='wrap'
+ for(const [key,name] of [['mistake','False positive'],['spam','Report spam locally'],['dismiss','Dismiss']]){
+ const b=document.createElement('button')
+ b.textContent=x.label===key?'Undo · '+name:name
+ b.setAttribute('aria-pressed',x.label===key)
+ b.onclick=()=>{
+ x.label=x.label===key?'':key
+ const item=rows.find(y=>y.id===x.id);if(item)item.label=x.label
+ if(native&&!sampleMode)Guard.feedback(String(x.id),x.label)
+ draw();render(x.a);notify('Updated on this device')
+ }
+ group.append(b)
+ }
+ card.append(group)
+}
+function analysisFor(x){
+ const a=assess(x.body)
+ if(x.unusual){
+ a.signals.push({i:27,points:15,why:'This sender’s recent messages did not ask for payment.',act:'Call the sender on a number you already trust.'})
+ const m=/\b(pay|send money|send me|transfer|deposit|fee)\b/i.exec(x.body)
+ if(m)a.spans.push([m.index,m.index+m[0].length])
+ }
+ return a
+}
+let alertId=null
+function showAlert(id){
+ alertId=id
+ const x=rows.find(y=>y.id===id)
+ if(x){alertId=null;thread=x.number;focusMessage=x.id;openSMS(x);if(native&&!sampleMode&&x.unread)Guard.seen(String(x.id))}
+}
+function queue(x){
+ if(x.label==='spam')return 'Spam'
+ if(x.label==='mistake'||x.label==='dismiss'||x.type>1)return 'Inbox'
+ return ['Inbox','Review','Spam'][band(x.n)]
+}
+function render(a,payment=false){
+ const box=$(payment?'payresult':'result'),n=score(a),r=band(n),s=a.signals.sort((x,y)=>y.points-x.points)
+ const verdict=payment?['Review the details','Verify before paying','Pause this payment'][r]:names[r]
+ box.className='result r'+r
+ box.innerHTML='<article><div class="row"><div class="ring" style="--pct:'+n+'%"><strong>'+n+'<small>/ 100</small></strong></div><div><h2>'+verdict+'</h2><p id="whyTop'+payment+'"></p></div></div><div class="advice"></div></article>'
+ const card=box.firstChild
+ card.querySelector('p').textContent=s[0]?.why||'No common scam patterns matched.'
+ card.querySelector('.advice').textContent=(payment&&r===2?'Do not send money. ':'')+(s[0]?.act||'Confirm unexpected requests independently.')
+ if(!payment){
+ const context=document.createElement('p');context.style.marginTop='12px'
+ const limited=/[\u0900-\u0dff\u0400-\u08ff\u3040-\u9fff]/.test(a.t)
+ context.textContent=(limited?'Limited language coverage. English rules can miss this text. ':a.signals.some(x=>x.i===25)?'A phishing list matched. ':'This is a pattern estimate. ')+(selected?.saved?'A saved name does not confirm who sent this. ':selected?.previewOnly?'Only the visible notification was checked. ':selected?.id==null?'Shared text has no verified sender. ':'Sender identity is unverified. ')
+ card.append(context)
+ }
+ if(a.t){
+ const q=document.createElement('div');q.className='quote';card.append(q)
+ let pos=0
+ for(const [start,end] of a.spans.sort((x,y)=>x[0]-y[0])){
+ if(end<=pos)continue
+ if(start>pos)q.append(a.t.slice(pos,start))
+ const mark=document.createElement('mark');mark.textContent=a.t.slice(Math.max(start,pos),end);q.append(mark);pos=end
+ }
+ q.append(a.t.slice(pos))
+ }
+ linkReport(card,a)
+ if(s.length)card.insertAdjacentHTML('beforeend','<h3 class="block">What added points</h3>')
+ for(const x of s)card.insertAdjacentHTML('beforeend','<div class="row reason"><b>+'+x.points+'</b><p>'+x.why+'</p></div>')
+ card.insertAdjacentHTML('beforeend','<p class="caption">Scores stop at 100. A low score can miss a scam.</p>')
+ if(!payment)feedback(card)
+ if(!payment&&!selected?.previewOnly){const b=document.createElement('button');b.className='action';b.textContent='Check a related payment';b.onclick=()=>{$('request').value=a.t;$('detach').hidden=false;$('payresult').replaceChildren();go('pay')};card.append(b)}
+ if(payment)box.scrollIntoView({block:'start'})
+}
+const samples=[["Prize offer","You have won Rs. 50,000! Claim within 10 minutes."],["Bank account alert","Your account will be blocked today. Update your KYC immediately: http://examplebank-kyc.test/login"],["Electricity bill","Electricity will be disconnected tonight. Pay the pending charge now: bit.ly/pay-bill"],["Refund request","Sir, share the OTP you received to get your refund."],["Parcel fee","Your parcel is held. Pay a delivery fee of Rs. 25 at http://192.0.2.10/parcel"],["Login code","123456 is your OTP. Never share this OTP with anyone."],["Bank credit","Rs. 250 credited to your account on 23-Dec. Check your passbook in the bank app."],["School notice","School is closed tomorrow due to rain. Details: https://exampleschool.example/notice"],["Delivery update","Your parcel will arrive today between 2 and 5 pm. Track: https://examplepost.example/track"],["Family dinner","Amma, I will reach home by 8. Keep dinner for me."]]
+const native=typeof Guard!=='undefined'
+samples.forEach(([name,body],i)=>{
+ const b=document.createElement('button');b.className='item'
+ b.textContent=name+' · '+score(assess(body))+'/100'
+ b.onclick=()=>openSMS({sender:'Sample · '+name,body,time:Date.now(),a:assess(body)})
+ $('examples').append(b)
+})
+let timer
+
+function feedChanged(status){
+ $('feedRow').hidden=false
+ $('syncOpt').hidden=false;$('syncOpt').textContent=Guard.updates()?'Turn off list downloads':'Enable list downloads'
+ $('updateList').hidden=!Guard.updates()
+ $('feedStatus').textContent=status
+ $('updateList').disabled=status.startsWith('Updating')
+ if($('updateList').disabled)return
+ for(const x of rows){x.a=analysisFor(x);x.n=score(x.a)}
+ draw();conversation();preview()
+ if(selected&&!$('check').hidden){selected.a=analysisFor({...selected,body:selected.body??selected.a.t});render(selected.a)}
+ if($('payresult').children.length)$('payresult').replaceChildren()
+}
+$('syncOpt').onclick=()=>Guard.toggleUpdates()
+$('detach').onclick=()=>{$('request').value='';$('detach').hidden=true;$('payresult').replaceChildren()}
+$('updateList').onclick=()=>Guard.updateList()
+let rows=[],filterKey='All',riskFirst=false,arrival=0,selected=null
+const senders=['WIN-ALERT','BANK-KYC','+91 •••• 0412','+91 •••• 7210','EXPRESS','BANK-OTP','BANK-INFO','School office','POST','Amma']
+const demo=samples.map(([,body],i)=>({sender:senders[i],saved:[7,9].includes(i),body,time:Date.now()-60000*(i+2)*9,id:'sample'+i}))
+const incoming=[
+ ['Amma',true,'Can you check these? https://examplepost.example/track and http://claim-reward.test/bonus'],
+ ['Arun',true,'See the photos here bit.ly/family-pics'],
+ ['+91 •••• 6789',false,'Can you check these? https://examplepost.example/track and http://claim-reward.test/bonus'],
+ ['Amma',true,'Dinner is ready. Come home when you can.']]
+function simulate(){
+ const [sender,saved,body]=incoming[arrival++%incoming.length]
+ ingest([{sender,saved,body,time:Date.now(),id:'new'+arrival}],false)
+ filterKey='All';$('search').value='';draw();notify('New SMS from '+sender+' · '+rows[rows.length-1].n+'/100')
+}
+let mainSMS=false,thread=null,focusMessage=null,canSend=!native,waiting=false
+const keyOf=x=>(x.number??x.sender).replace(/[ ()-]/g,'')
+function openNumber(phone,body='',focus=null){
+ thread=phone;focusMessage=focus
+ go('chat');$('phone').value=phone;$('phone').readOnly=!!phone
+ $('body').value=body;preview();conversation()
+ if(!phone)$('phone').focus()
+}
+function conversation(){
+ if($('chat').hidden)return
+ const stream=$('stream'),prev=stream.scrollTop,near=stream.scrollHeight-stream.clientHeight-prev<80
+ stream.replaceChildren()
+ const texts=rows.filter(x=>keyOf(x)===thread.replace(/[ ()-]/g,'')).sort((a,b)=>a.time-b.time)
+ $('who').textContent=texts.at(-1)?.sender||thread||'New message'
+ let target
+ for(const x of texts){
+ const out=(x.type||1)!==1,b=document.createElement('button')
+ b.className='bubble r'+band(x.n)+(out?' mine':'')
+ b.innerHTML='<span class="words"></span><span class="badge"></span><small></small>'
+ b.querySelector('.words').textContent=x.body
+ b.querySelector('.badge').textContent=(x.n>=60?'Likely scam':x.n>=30?'Caution':'Low risk')+' · '+x.n+'/100'+(x.a.links.length?' · '+x.a.links.length+' link(s)':'')+' ›'
+ b.querySelector('small').textContent=new Date(x.time).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'})+({2:' · Sent',4:' · Sending',5:' · Failed',6:' · Queued'}[x.type]||'')
+ for(const link of x.a.links){
+   const note=document.createElement('span')
+   note.className='badge r'+band(link.n)
+   note.style.background='var(--light)';note.style.color='var(--tone)'
+   note.textContent=(link.host||'Unreadable link')+' · '+link.n+'/100'
+   b.insertBefore(note,b.querySelector('small'))
+ }
+ b.onclick=()=>{focusMessage=x.id;openSMS(x)}
+ if(x.id===focusMessage)target=b
+ if(native&&x.unread&&!out)Guard.seen(String(x.id))
+ stream.append(b)
+ }
+ if(target){stream.scrollTop=target.offsetTop;focusMessage=null}
+ else stream.scrollTop=near?stream.scrollHeight:prev
+}
+$('new').onclick=()=>openNumber('')
+$('backChat').onclick=()=>{go('chat');conversation()}
+function preview(){
+ const a=assess($('body').value),n=score(a)
+ $('draftRisk').textContent=a.t.trim()?'Draft risk '+n+'/100 · '+a.links.length+' links'+(n>=30?' · Review before sending':''):''
+ $('send').disabled=waiting||!canSend||!a.t.trim()||!$('phone').value.trim()
+}
+$('body').oninput=preview;$('phone').oninput=preview
+$('send').onclick=()=>{
+ const number=$('phone').value.trim(),body=$('body').value
+ if(native){if(mainSMS)Guard.send(number,body);else Guard.compose(number,body);return}
+ ingest([{sender:number,number,body,id:'out'+Date.now(),time:Date.now(),type:2}],false);sentResult(true);notify('Demo only · No SMS sent')
+}
+function sentResult(ok){
+ if(!ok){notify('Could not send SMS. Check SIM and permissions.');return}
+ openNumber($('phone').value.trim());$('stream').scrollTop=$('stream').scrollHeight
+}
+function back(){
+ if(!$('check').hidden&&thread!==null&&selected?.id!=null){go('chat');conversation()}
+ else if(!$('inbox').hidden)return false
+ else go('inbox')
+ return true
+}
+
+function ingest(data,reset){
+ if(reset)rows=[]
+ for(const x of data){if(x.pinned)choices.add(keyOf(x));const a=analysisFor(x);rows.push({...x,a,n:score(a)})}
+ draw();conversation()
+ if(alertId!==null)showAlert(alertId)
+}
+let access=!native,sampleMode=!native,editMode=false
+const choices=new Set()
+const paint=(el,x)=>{
+ const colors=['#204a87','#136455','#723d98','#92423c','#305c77','#725321']
+ el.style.background=colors[[...x.sender].reduce((a,z)=>a+z.charCodeAt(0),0)%colors.length]
+ el.style.color='white';el.textContent=x.sender.replace(/^[+ ]+/,'').slice(0,1).toUpperCase()
+}
+function pinned(x){return choices.has(keyOf(x))}
+function pick(x){
+ const id=keyOf(x)
+ if(pinned(x))choices.delete(id)
+ else if(choices.size<6)choices.add(id)
+ else return notify('Unpin a conversation first. You can pin six.')
+ if(native&&!sampleMode)Guard.pin(id,choices.has(id))
+ draw()
+}
+function important(list,q){
+ const group=new Map()
+ for(const x of list)if(!group.has(keyOf(x)))group.set(keyOf(x),x)
+ const all=[...group.values()]
+ $('pinarea').hidden=filterKey!=='All'||!all.length
+ $('pins').replaceChildren()
+ $('editPins').textContent=editMode?'Done':'Customise'
+ $('pinTitle').textContent=editMode?'Choose up to six':choices.size?'Pinned':'Important'
+ const top=editMode?all.slice(0,24):choices.size?all.filter(pinned):all.filter(x=>x.saved||/otp|bank|credit|bill|upi|school|pay/i.test(x.body)).slice(0,6)
+ for(const x of top){
+ const b=document.createElement('button');b.innerHTML='<span class="avatar"></span><b></b>'
+ paint(b.firstChild,x);b.lastChild.textContent=(editMode&&pinned(x)?'✓ ':'')+x.sender
+ b.onclick=()=>editMode?pick(x):openNumber(x.number??x.sender)
+ $('pins').append(b)
+ }
+ if(!top.length)$('pins').innerHTML='<small style="grid-column:1/-1">Choose conversations with Customise.</small>'
+}
+$('editPins').onclick=()=>{editMode=!editMode;draw()}
+$('prev').onclick=()=>$('filters').scrollBy({left:-220,behavior:'smooth'})
+$('next').onclick=()=>$('filters').scrollBy({left:220,behavior:'smooth'})
+$('menu').onclick=()=>{$('prefs').hidden=!$('prefs').hidden;$('menu').setAttribute('aria-expanded',!$('prefs').hidden)}
+$('settings').onclick=()=>mainSMS?Guard.defaults():Guard.appInfo()
+$('history').onclick=()=>Guard.history()
+$('info').onclick=()=>Guard.appInfo()
+$('tryDemo').onclick=()=>{
+ sampleMode=!sampleMode;choices.clear();filterKey='All';$('search').value=''
+ $('sections').hidden=!sampleMode;$('noAccess').hidden=sampleMode
+ $('tryDemo').textContent=sampleMode?'Close samples':'View sample inbox'
+ $('demo').hidden=!sampleMode;$('search').disabled=!sampleMode
+ $('search').placeholder=sampleMode?'Search fictional messages':'Inbox requires SMS access'
+ ingest(sampleMode?demo:[],true)
+}
+function draw(){
+ const q=$('search').value.trim().toLowerCase()
+ $('urlhint').hidden=!/https?:\/\/|www\./i.test(q)
+ const list=rows.filter(x=>(x.sender+' '+(x.number||'')+' '+x.body).toLowerCase().includes(q))
+ const filters={All:x=>true,Unread:x=>x.unread,Payments:x=>/credited|debited|transfer|payment|upi|transaction/i.test(x.body),OTP:x=>/\botp\b|verification code|one.time password/i.test(x.body),Bills:x=>/\bbills?\b|invoice|electricity|due date/i.test(x.body),Review:x=>queue(x)==='Review',Spam:x=>queue(x)==='Spam',Inbox:x=>queue(x)==='Inbox',Links:x=>x.a.links.length,'False positives':x=>x.label==='mistake'}
+ const glyph={All:'inbox',Unread:'mail',Payments:'pay',OTP:'lock',Bills:'bill',Review:'scan',Spam:'guard',Inbox:'inbox',Links:'link','False positives':'help'}
+ const offset=$('filters').scrollLeft
+ $('filters').replaceChildren()
+ for(const [key,fn] of Object.entries(filters)){
+ const b=document.createElement('button');const n=list.filter(fn).length
+ b.innerHTML=icon(glyph[key])+'<span>'+key+' </span><sup>'+n+'</sup>'
+ b.setAttribute('aria-pressed',key===filterKey);b.onclick=()=>{filterKey=key;editMode=false;draw()};$('filters').append(b)}
+ $('filters').scrollLeft=offset
+ $('recent').textContent=sampleMode?'Sample messages':filterKey==='All'?'Recents':filterKey
+ important(list,q)
+ $('items').replaceChildren()
+ const sorted=list.filter(filters[filterKey]).sort((x,y)=>(riskFirst?band(y.n)-band(x.n):0)||y.time-x.time)
+ let prev=-1
+ const grouped=new Map()
+ for(const x of sorted){const key=filterKey==='All'?keyOf(x):x.id;if(!grouped.has(key))grouped.set(key,x)}
+ for(const x of [...grouped.values()].slice(0,limit)){
+ const r=band(x.n)
+ if(riskFirst&&r!==prev){const h=document.createElement('h3');h.className='group';h.textContent=['Lower risk','Be careful','Likely scam'][r];$('items').append(h);prev=r}
+ const b=document.createElement('button');b.className='item sms r'+r
+ b.innerHTML='<span class="avatar"></span><span class="copy"><span class="row spread"><b></b><time></time></span><small></small><span class="metaLine"><span class="badge"></span><span class="source"></span></span></span>'
+ paint(b.querySelector('.avatar'),x)
+ b.querySelector('b').textContent=x.sender;b.querySelector('small').textContent=x.body
+ b.querySelector('time').textContent=new Date(x.time).toLocaleDateString()===new Date().toLocaleDateString()?new Date(x.time).toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'}):new Date(x.time).toLocaleDateString()
+ b.querySelector('.badge').textContent=['Low','Caution','Likely scam'][r]+' · '+x.n
+ b.querySelector('.source').textContent=[x.saved?'Saved contact':'',x.a.links.length?x.a.links.length+' link'+(x.a.links.length>1?'s':''):''].filter(Boolean).join(' · ')
+ if(x.unread)b.querySelector('b').prepend('● ');b.onclick=()=>{if(filterKey==='All')openNumber(x.number??x.sender,'',x.id);else{thread=x.number??x.sender;focusMessage=x.id;openSMS(x)}};$('items').append(b)
+ }
+ if(!sorted.length)$('items').innerHTML='<p class="empty">'+(q?'No matching messages.':rows.length?'No messages in this category.':'Your incoming SMS will appear here.')+'</p>'
+ if(grouped.size>limit){const more=document.createElement('button');more.className='action';more.textContent='Show more';more.onclick=()=>{limit+=100;draw()};$('items').append(more)}
+ $('total').textContent=rows.length+' SMS checked · '+rows.reduce((n,x)=>n+x.a.links.length,0)+' links'
+}
+function openSMS(x){
+ $('backChat').hidden=x.id==null;selected=x;go('check');$('sender').textContent=x.sender
+ $('stamp').textContent=(x.saved?'Saved contact · ':'')+new Date(x.time).toLocaleString()
+ render(x.a);window.scrollTo(0,0)
+}
+let limit=100
+$('search').oninput=draw
+$('sort').onclick=()=>{riskFirst=!riskFirst;$('sort').textContent=riskFirst?'Risk first ↓':'Newest first ↓';draw()}
+$('demo').onclick=simulate
+$('enable').onclick=()=>mainSMS?Guard.enable():Guard.monitor()
+$('contacts').onclick=()=>Guard.contacts()
+$('alerts').onclick=()=>Guard.alerts()
+$('startPreview').onclick=()=>Guard.togglePreviews()
+$('previewAlert').onclick=()=>Guard.alerts()
+$('previewSettings').onclick=()=>Guard.listenerSettings()
+function previewStatus(granted,connected,enabled,alerts,last,score,source){
+ $('previewPanel').hidden=false
+ const active=granted&&enabled&&connected
+ $('previewTitle').textContent=active?'Notification checks on':granted&&enabled?'Waiting for Android':enabled?'Notification access needed':'SMS & WhatsApp protection'
+ $('previewCopy').textContent=active?'Visible SMS and WhatsApp previews are checked on this device, including saved contacts. '+(alerts?'Alerts start at 30/100.':'Allow alerts to receive warnings.'):granted&&enabled?'Android has not connected the listener yet. Check notification access in Settings.':'Keep your messaging app. Allow notification access to check visible previews. Hidden or missing messages cannot be scanned.'
+ $('previewStamp').textContent=last?'Last preview · '+source+' · '+new Date(last).toLocaleString()+' · '+score+'/100':''
+ $('startPreview').textContent=granted&&enabled?'Pause checks':'Enable notification checks'
+ $('previewAlert').hidden=alerts||!enabled
+ $('previewSettings').hidden=!enabled&&!granted
+}
+function lastScan(time,score){
+ $('lastScan').hidden=!time||mainSMS
+ $('lastScan').textContent=time?'Last check · '+new Date(time).toLocaleString()+' · '+score+'/100':''
+}
+function state(read,receive,contacts,alerts,handler=read,denied=false,available=true,last=0,score=0){
+ mainSMS=handler;lastScan(last,score)
+ const changed=access!==read
+ access=read
+ if(read&&sampleMode){sampleMode=false;rows=[];choices.clear();filterKey='All'}
+ if(changed){$('search').value='';filterKey='All';choices.clear();editMode=false}
+ canSend=read&&(!handler||receive);$('new').hidden=!canSend;$('send').textContent=handler?'Send':'Open SMS app';preview()
+ $('info').hidden=false;$('sections').hidden=!read&&!sampleMode;$('noAccess').hidden=read||sampleMode
+ $('tryDemo').hidden=read;$('demo').hidden=!sampleMode
+ $('search').disabled=!read&&!sampleMode
+ $('search').placeholder=read?'Search names, numbers & messages':sampleMode?'Search fictional messages':'Inbox requires SMS access'
+ $('setup').hidden=false
+ $('settings').hidden=handler?!available:!denied||receive
+ $('settings').textContent=handler?'Default apps':'App permissions'
+ $('enable').hidden=handler&&canSend
+ $('history').hidden=handler
+ $('history').textContent=read?'Hide SMS history':'Show SMS history'
+ $('contacts').hidden=!read||contacts;$('alerts').hidden=alerts||!receive
+ $('enable').textContent=handler?'Allow SMS access':receive?'Stop automatic checks':'Enable direct SMS access'
+ $('statusTitle').textContent=handler?'Default SMS mode':receive?(alerts?'Automatic checks on':'Checks on · Alerts off'):denied?'SMS permission unavailable':'Optional SMS access'
+ $('mode').textContent=handler?'To switch to companion mode, choose your previous messaging app in Default apps.':receive?'New SMS from saved and unknown numbers are checked locally. '+(alerts?'Warnings start at 30/100.':'Allow notifications to see warnings.')+(read?'':' History is optional.'):denied?'Android did not grant access. Automatic checks are off. You can still share messages for review.':'Notification checks work independently. Only enable direct SMS if you also need SMS broadcasts. History is optional.'
+  if(!read && !$('chat').hidden){$('stream').replaceChildren();go('inbox')}
+ if(!read&&!sampleMode){ingest([],true);if(selected?.id!=null){selected=null;$('result').replaceChildren();$('request').value='';$('payresult').replaceChildren();$('sender').textContent='';if(!$('check').hidden)go('inbox')}}
+}
+function loadFailed(){$('setup').hidden=false;$('statusTitle').textContent='Inbox unavailable';ingest([],true);$('mode').textContent='Unable to read SMS. Check app permissions in Settings.'}
+if(!native){$('new').hidden=false;ingest(demo,true);simulate();clearTimeout(timer);$('notice').hidden=true}
+go('inbox')
+
+function notify(t){clearTimeout(timer);$('notice').hidden=false;$('notice').textContent=t;timer=setTimeout(()=>$('notice').hidden=true,3200)}
+$('payment').oninput=()=>$('payresult').replaceChildren()
+$('payment').onsubmit=e=>{
+ e.preventDefault()
+ const a=assess($('request').value.trim()),add=(points,why,act='Check the recipient and amount in your payment app.')=>a.signals.push({points,why,act})
+ const thresholds={INR:[10000,50000,200000],USD:[1000,5000,20000],GBP:[800,4000,16000],EUR:[900,4500,18000],CAD:[1350,6750,27000],AUD:[1500,7500,30000]}
+ const c=$('currency').value,v=Number($('amount').value),tier=thresholds[c].filter(t=>v>=t).length
+ if(tier)add([0,10,20,30][tier],'This amount reaches the '+c+' '+thresholds[c][tier-1].toLocaleString('en-IN')+' review threshold in this demo.')
+ if(!$('known').checked)add(30,'The recipient has not been confirmed separately.','Call using a number you already trust.')
+ if($('rush').checked&&!a.signals.some(x=>x.i===1))add(30,'Someone is pushing you to pay quickly.','Take time to verify the request.')
+ if($('refund').checked)add(60,'You were asked to pay to receive money.','Contact your bank independently.')
+ if(['gift','cash'].includes($('method').value))add(35,'This payment method can be difficult to reverse.')
+ if(['upi','bank'].includes($('method').value)&&!$('known').checked)add(10,'The transfer would go directly to an unconfirmed recipient.')
+ render(a,true)
+}
+function receiveText(t,unusual=false,source=''){
+ const x={sender:source?source+' preview':unusual?'SMS warning':'Message review',time:Date.now(),body:t,unusual,previewOnly:!!source}
+ x.a=analysisFor(x);openSMS(x)
+ if(source)setTimeout(()=>{if(selected===x){selected=null;$('result').replaceChildren();if(!$('check').hidden)go('inbox')}},600000)
+}
+</script></html>
